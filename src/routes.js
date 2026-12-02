@@ -11,7 +11,18 @@ import {
     processEditOrganizationForm
  } from './controllers/organizations.js';
 
-import { showProjectsPage, showProjectDetailsPage, showNewProjectForm, processNewProjectForm, showEditProjectForm, processEditProjectForm, projectValidation } from './controllers/projects.js';
+import {
+    showProjectsPage,
+    showProjectDetailsPage,
+    showNewProjectForm,
+    processNewProjectForm,
+    showEditProjectForm,
+    processEditProjectForm,
+    processAddVolunteer,
+    processRemoveVolunteer,
+    projectValidation
+} from './controllers/projects.js';
+
 import {
     showCategoriesPage,
     showCategoryDetailsPage,
@@ -48,6 +59,10 @@ router.get('/organization/:id', showOrganizationDetailsPage);
 router.get('/project/:id', showProjectDetailsPage);
 // Route for category details page
 router.get('/category/:id', showCategoryDetailsPage);
+
+// Volunteer routes (logged-in users only)
+router.post('/volunteer/:id', requireLogin, processAddVolunteer);
+router.post('/remove-volunteer/:id', requireLogin, processRemoveVolunteer);
 
 // Organization management routes (admin only)
 router.get('/new-organization', requireRole('admin'), showNewOrganizationForm);

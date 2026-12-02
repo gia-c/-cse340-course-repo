@@ -13,6 +13,29 @@
         </div>
     <% } %>
 
+    <h2>My Volunteer Projects</h2>
+
+    <% if (volunteerProjects.length > 0) { %>
+        <ul class="volunteer-list">
+            <% for (const project of volunteerProjects) { %>
+                <li>
+                    <h3>
+                        <a href="/project/<%= project.project_id %>">
+                            <%= project.title %>
+                        </a>
+                    </h3>
+                    <p><strong>Organization:</strong> <%= project.organization_name %></p>
+                    <p><strong>Date:</strong> <%= project.project_date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></p>
+                    <form action="/remove-volunteer/<%= project.project_id %>" method="POST">
+                        <button type="submit" class="action-link secondary">Remove Volunteer</button>
+                    </form>
+                </li>
+            <% } %>
+        </ul>
+    <% } else { %>
+        <p>You have not volunteered for any projects yet.</p>
+    <% } %>
+
 </main>
 
 <%- include('partials/footer') %>

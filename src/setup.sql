@@ -155,3 +155,15 @@ WHERE email = 'admin@example.com';
 SELECT users.user_id, users.email, roles.role_name
 FROM users
 JOIN roles ON users.role_id = roles.role_id;
+
+-- ========================================
+-- PROJECT VOLUNTEERS (many to many)
+-- ========================================
+
+CREATE TABLE project_volunteer (
+    user_id INT NOT NULL,
+    project_id INT NOT NULL,
+    PRIMARY KEY (user_id, project_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (project_id) REFERENCES service_project(project_id) ON DELETE CASCADE
+);
